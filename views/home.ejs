@@ -34,7 +34,7 @@
 
             <input type="text" id="new_email"  placeholder="New Email:" />
 
-            <button type="submit">Edit User</button>
+            <button type="submit" onclick="updateUser()">Edit User</button>
 
         </form>
 
@@ -44,9 +44,44 @@
 
             <input type="text" id="delete_id" placeholder="User ID:" />
                 
-            <button type="submit" onclick="deleteUser()">Delete User</button>
+            <button type="submit" onclick="updateUser()">Edit User</button>
         </form>
 
     </body>
+
+    <script>
+        function updateEditForm() {
+
+
+            //Gra the  edit form
+            const editUserForm = document.getElementById('editUserForm');
+
+            //Grab the ID input value from the form
+            const idInput = document.getElementById('edit_id').value;
+
+            //insert the ID into the action attribute of the form
+            editForm.action = '/users/' + id + '/update';
+
+            //Submit  the form action
+            editUserForm.submit();
+        }
+
+        function deleteUser() {
+
+
+            //Gra the  edit form
+            const deleteUserForm = document.getElementById('deleteUserForm');
+
+            //Grab the ID input value from the form
+            const idInput = document.getElementById('delete_id').value;
+
+            //insert the ID into the action attribute of the form
+            deleteForm.action = '/users/' + id + '/delete';
+
+            //Submit  the form action
+            deleteUserForm.submit();
+        }
+
+    </script>
 
 </html>
